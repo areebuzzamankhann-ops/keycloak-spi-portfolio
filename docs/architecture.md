@@ -42,18 +42,9 @@ callback        →  verify HMAC signature, match state, resolve user, success()
 
 ## Deployment topology (POC)
 
-```text
-┌────────────┐  ┌────────────┐  ┌─────────────┐  ┌──────────────┐
-│ demo-app-1 │  │ demo-app-2 │  │  Keycloak   │  │ mock-external│
-│  :3001     │  │  :3002     │  │  :8080      │  │  login :8090 │
-└─────┬──────┘  └─────┬──────┘  └──────┬──────┘  └──────┬───────┘
-      │               │                │                 │
-      └───────────────┴────────────────┴─────────────────┘
-                              │
-                        ┌─────▼─────┐
-                        │ PostgreSQL │
-                        └───────────┘
-```
+![Architecture diagram](../screenshots/architecture.png)
+
+See [PROJECT-SHOWCASE.md](PROJECT-SHOWCASE.md) for run instructions, acceptance tests, and troubleshooting.
 
 ## Deliverables (typical engagement)
 

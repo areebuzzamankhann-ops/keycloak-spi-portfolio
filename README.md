@@ -16,16 +16,7 @@ A custom Keycloak **Authentication SPI** (Java/Maven) that delegates browser log
 
 ## Architecture
 
-```text
-┌─────────────┐     ┌──────────────────────────────────────┐     ┌──────────────────┐
-│  Demo App   │────▶│  Keycloak 26.x                       │────▶│ External Login   │
-│  (OIDC RP)  │     │  Custom Authentication SPI           │     │ UI (PicSure-style)│
-└─────────────┘     │  • redirect on authenticate()        │     └────────┬─────────┘
-       ▲              │  • validate callback + HMAC        │              │
-       │              │  • complete auth session             │◀─────────────┘
-       │              └──────────────────────────────────────┘   signed callback
-       └────────────── OIDC Authorization Code + tokens
-```
+![Architecture diagram](screenshots/architecture.png)
 
 **Flow (high level):**
 
@@ -35,7 +26,10 @@ A custom Keycloak **Authentication SPI** (Java/Maven) that delegates browser log
 4. SPI validates signature and state, resolves user, completes session.
 5. Keycloak issues OIDC code → Demo App exchanges for tokens.
 
-See [docs/architecture.md](docs/architecture.md) for more detail.
+**Documentation:**
+
+- [Project showcase](docs/PROJECT-SHOWCASE.md) — full client runbook, DevOps handoff, acceptance tests
+- [Architecture detail](docs/architecture.md) — security model and deployment topology
 
 ## Tech stack
 

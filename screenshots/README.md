@@ -7,7 +7,7 @@ Suggested captures:
 1. **External login page** — mock PicSure / external UI
 2. **Keycloak admin** — custom browser authentication flow
 3. **Demo app profile** — user logged in via OIDC after SPI completes
-4. **Architecture** — optional exported diagram
+4. **Architecture** — `architecture.png` (included; regenerate with `scripts/generate-architecture-png.ps1`)
 
 Naming convention:
 
